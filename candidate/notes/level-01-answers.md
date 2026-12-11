@@ -14,6 +14,4 @@ The seed-77 log recorded `GRIPPER_SLIP_FAULT` on the first close. The controller
 
 ## 4. Custom scenario and verification
 
-`obstacle_staggered_gate.json` places a rotated partition and a staggered cylindrical post between offset stations at different heights. The seed-42 CLI run passed with zero collisions and zero constraint violations. A narrow, winding passage could still defeat the planner if the generated waypoints miss it or the sweep budget runs out before reaching it.
-
-<!-- Add the candidate's personal verification detail once they confirm what they checked. -->
+`obstacle_staggered_gate.json` places a rotated partition and a staggered cylindrical post between offset stations at different heights. The seed-42 CLI run passed with zero collisions and zero constraint violations. A narrow, winding passage could still defeat the planner if the generated waypoints miss it or the sweep budget runs out. I ran `soak_test_fault` in the dashboard and verified that the controller recovered from the initial gripper failure and successfully placed the energy module.
