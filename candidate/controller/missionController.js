@@ -4,7 +4,7 @@ import { planRoute } from '../strategies/planRoute.js';
  * Execute a pick-and-place mission through the simulator's robot tools.
  *
  * @param {ReturnType<import('../../packages/robot-tools/index.js').createRobotTools>} tools
- * @param {{ scenarioId?: string, seed?: number }} [context]
+ * @param {{ scenarioId?: string, seed?: number, speedScale?: number }} [context]
  */
 export async function runMission(tools, context = {}) {
   const env = tools.scanEnvironment().data;
@@ -39,7 +39,7 @@ export async function runMission(tools, context = {}) {
     }
 
     for (const joints of route) {
-      const move = tools.moveJoints(joints);
+      const move = tools.moveJoints(joints, { speedScale: context.speedScale ?? 1.0 });
       if (!move.ok) {
         throw new Error(`${phase} move failed (${move.code}): ${move.message}`);
       }
