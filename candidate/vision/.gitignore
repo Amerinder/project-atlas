@@ -1,0 +1,17 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+/samples/*
+!/samples/synthetic.mp4
+!/samples/grounding.json
+!/samples/bottle_grounding.json
+/out/*
+!/out/annotated.mp4
+!/out/tracks.jsonl
+!/out/live/
+/out/live/*
+!/out/live/annotated.mp4
+!/out/live/tracks.jsonl
